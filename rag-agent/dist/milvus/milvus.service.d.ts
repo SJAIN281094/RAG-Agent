@@ -1,0 +1,56 @@
+import { OnModuleInit, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { MilvusClient, InsertReq, SearchSimpleReq, GetReq, DeleteReq, QueryReq, ConsistencyLevelEnum } from '@zilliz/milvus2-sdk-node';
+export declare const COLLECTION_NAME = "documents";
+export declare const VECTOR_DIM = 768;
+export declare class MilvusService implements OnModuleInit, OnModuleDestroy {
+    private readonly configService;
+    private readonly logger;
+    private client;
+    constructor(configService: ConfigService);
+    onModuleInit(): Promise<void>;
+    onModuleDestroy(): Promise<void>;
+    getClient(): MilvusClient;
+    private ensureCollection;
+    private createCollection;
+    dropCollection(): Promise<void>;
+    resetCollection(): Promise<{
+        message: string;
+    }>;
+    insert(data: InsertReq): Promise<import("@zilliz/milvus2-sdk-node").MutationResult>;
+    search(params: SearchSimpleReq): Promise<import("@zilliz/milvus2-sdk-node").SearchResults<{
+        consistency_level: ConsistencyLevelEnum;
+        partition_names?: string[];
+        anns_field?: string;
+        data?: import("@zilliz/milvus2-sdk-node").SearchData | import("@zilliz/milvus2-sdk-node").SearchData[];
+        vector?: import("@zilliz/milvus2-sdk-node").SearchData | import("@zilliz/milvus2-sdk-node").SearchData[];
+        output_fields?: string[];
+        limit?: number;
+        topk?: number;
+        offset?: number;
+        filter?: string;
+        expr?: string;
+        exprValues?: import("@zilliz/milvus2-sdk-node").keyValueObj;
+        params?: import("@zilliz/milvus2-sdk-node").keyValueObj;
+        metric_type?: string;
+        ignore_growing?: boolean;
+        group_by_field?: string;
+        group_size?: number;
+        strict_group_size?: boolean;
+        hints?: string;
+        round_decimal?: number;
+        transformers?: import("@zilliz/milvus2-sdk-node").OutputTransformers;
+        rerank?: import("@zilliz/milvus2-sdk-node").RerankerObj | import("@zilliz/milvus2-sdk-node").FunctionObject | import("@zilliz/milvus2-sdk-node").FunctionScore;
+        nq?: number;
+        ids?: number[] | string[];
+        collection_name: string;
+        db_name?: string;
+        timeout?: number;
+        client_request_id?: string;
+        'client-request-id'?: string;
+    }>>;
+    get(params: GetReq): Promise<import("@zilliz/milvus2-sdk-node").QueryResults>;
+    query(params: QueryReq): Promise<import("@zilliz/milvus2-sdk-node").QueryResults>;
+    delete(params: DeleteReq): Promise<import("@zilliz/milvus2-sdk-node").MutationResult>;
+    getCollectionStats(): Promise<import("@zilliz/milvus2-sdk-node").StatisticsResponse>;
+}

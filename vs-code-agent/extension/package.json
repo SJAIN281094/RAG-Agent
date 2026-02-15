@@ -1,0 +1,183 @@
+{
+  "name": "coding-agent",
+  "displayName": "Coding AI Agent",
+  "description": "AI-powered coding assistant for VS Code and Cursor — explain, fix, refactor, review, and generate code with a beautiful chat UI",
+  "version": "0.1.0",
+  "publisher": "coding-agent",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "coding assistant",
+    "copilot",
+    "code generation",
+    "code review",
+    "refactor"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "coding-agent",
+          "title": "Coding Agent",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "coding-agent": [
+        {
+          "type": "webview",
+          "id": "codingAgent.chatView",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codingAgent.explain",
+        "title": "Explain Code",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.fix",
+        "title": "Fix Code",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.refactor",
+        "title": "Refactor Code",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.review",
+        "title": "Review Code",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.generate",
+        "title": "Generate Code",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.test",
+        "title": "Generate Tests",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.document",
+        "title": "Add Documentation",
+        "category": "Coding Agent"
+      },
+      {
+        "command": "codingAgent.newChat",
+        "title": "New Chat",
+        "category": "Coding Agent",
+        "icon": "$(add)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "codingAgent.submenu",
+          "group": "codingAgent@1"
+        }
+      ],
+      "codingAgent.submenu": [
+        {
+          "command": "codingAgent.explain",
+          "group": "understand@1"
+        },
+        {
+          "command": "codingAgent.fix",
+          "group": "improve@1"
+        },
+        {
+          "command": "codingAgent.refactor",
+          "group": "improve@2"
+        },
+        {
+          "command": "codingAgent.review",
+          "group": "improve@3"
+        },
+        {
+          "command": "codingAgent.test",
+          "group": "generate@1"
+        },
+        {
+          "command": "codingAgent.document",
+          "group": "generate@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "codingAgent.newChat",
+          "when": "view == codingAgent.chatView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "codingAgent.submenu",
+        "label": "Coding Agent"
+      }
+    ],
+    "configuration": {
+      "title": "Coding Agent",
+      "properties": {
+        "codingAgent.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Backend API server URL"
+        },
+        "codingAgent.model": {
+          "type": "string",
+          "default": "",
+          "description": "LLM model override (leave empty to use server default)"
+        },
+        "codingAgent.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Response creativity (0 = deterministic, 2 = very creative)"
+        },
+        "codingAgent.maxTokens": {
+          "type": "number",
+          "default": 4096,
+          "minimum": 256,
+          "maximum": 32768,
+          "description": "Maximum tokens in LLM response"
+        },
+        "codingAgent.streamResponses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Stream responses in real-time (disable for complete responses)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.3"
+  }
+}
