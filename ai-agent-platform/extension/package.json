@@ -1,0 +1,133 @@
+{
+  "name": "picoclaw-code-assistant",
+  "displayName": "PicoClaw Code Assistant",
+  "description": "AI coding assistant powered by PicoClaw for VS Code, Cursor, and compatible editors — chat, code generation, refactoring, and documentation",
+  "version": "0.1.0",
+  "publisher": "picoclaw-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Machine Learning", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "picoclaw",
+          "title": "PicoClaw",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "picoclaw": [
+        {
+          "type": "webview",
+          "id": "picoclaw.chatPanel",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "picoclaw.openChat",
+        "title": "PicoClaw: Open Chat"
+      },
+      {
+        "command": "picoclaw.askAboutSelection",
+        "title": "PicoClaw: Ask About Selection"
+      },
+      {
+        "command": "picoclaw.explainCode",
+        "title": "PicoClaw: Explain Code"
+      },
+      {
+        "command": "picoclaw.refactorCode",
+        "title": "PicoClaw: Refactor Selection"
+      },
+      {
+        "command": "picoclaw.fixCode",
+        "title": "PicoClaw: Fix Code Issues"
+      },
+      {
+        "command": "picoclaw.generateDocs",
+        "title": "PicoClaw: Generate Documentation"
+      },
+      {
+        "command": "picoclaw.reviewCode",
+        "title": "PicoClaw: Review Code"
+      },
+      {
+        "command": "picoclaw.generateImage",
+        "title": "PicoClaw: Generate Image"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "picoclaw.askAboutSelection",
+          "group": "picoclaw@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "picoclaw.explainCode",
+          "group": "picoclaw@2",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "picoclaw.refactorCode",
+          "group": "picoclaw@3",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "picoclaw.fixCode",
+          "group": "picoclaw@4",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "picoclaw.reviewCode",
+          "group": "picoclaw@5",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "picoclaw.generateDocs",
+          "group": "picoclaw@6"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PicoClaw Code Assistant",
+      "properties": {
+        "picoclaw.gatewayUrl": {
+          "type": "string",
+          "default": "ws://localhost:18790",
+          "description": "PicoClaw gateway WebSocket URL"
+        },
+        "picoclaw.token": {
+          "type": "string",
+          "default": "dev-token-change-in-production",
+          "description": "PicoClaw Pico Protocol authentication token"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

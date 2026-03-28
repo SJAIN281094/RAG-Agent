@@ -1,0 +1,97 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "~/.picoclaw/workspace",
+      "restrict_to_workspace": false,
+      "model_name": "deepseek-coder",
+      "max_tokens": 8192,
+      "context_window": 65536,
+      "temperature": 0.1,
+      "max_tool_iterations": 20,
+      "summarize_message_threshold": 30,
+      "summarize_token_percent": 75,
+      "tool_feedback": {
+        "enabled": true,
+        "max_args_length": 500
+      }
+    }
+  },
+  "model_list": [
+    {
+      "_comment": "Primary coding model — Qwen 2.5 7B via Ollama",
+      "model_name": "deepseek-coder",
+      "model": "openai/qwen2.5:7b",
+      "api_key": "ollama",
+      "api_base": "http://localhost:11434/v1"
+    },
+    {
+      "_comment": "Fallback general-purpose model — Llama 3.1 8B via Ollama",
+      "model_name": "mistral",
+      "model": "openai/llama3.1:8b",
+      "api_key": "ollama",
+      "api_base": "http://localhost:11434/v1"
+    },
+    {
+      "_comment": "Embedding model used by the RAG sidecar",
+      "model_name": "embed",
+      "model": "openai/nomic-embed-text",
+      "api_key": "ollama",
+      "api_base": "http://localhost:11434/v1"
+    }
+  ],
+  "channels": {
+    "pico": {
+      "enabled": true,
+      "token": "dev-token-change-in-production",
+      "allow_token_query": true,
+      "allow_origins": ["*"],
+      "ping_interval": 30,
+      "read_timeout": 120,
+      "max_connections": 50,
+      "allow_from": [],
+      "placeholder": {
+        "enabled": true,
+        "text": "Thinking..."
+      }
+    }
+  },
+  "tools": {
+    "web": {
+      "enabled": true,
+      "prefer_native": true,
+      "duckduckgo": {
+        "enabled": true,
+        "max_results": 5
+      }
+    },
+    "cron": {
+      "enabled": false
+    },
+    "mcp": {
+      "enabled": false
+    },
+    "exec": {
+      "enabled": true,
+      "enable_deny_patterns": true
+    },
+    "skills": {
+      "enabled": true
+    },
+    "append_file": { "enabled": true },
+    "edit_file": { "enabled": true },
+    "find_skills": { "enabled": true },
+    "install_skill": { "enabled": true },
+    "list_dir": { "enabled": true },
+    "read_file": { "enabled": true },
+    "write_file": { "enabled": true },
+    "spawn": { "enabled": true },
+    "subagent": { "enabled": true },
+    "web_fetch": { "enabled": true }
+  },
+  "gateway": {
+    "host": "0.0.0.0",
+    "port": 18790,
+    "hot_reload": true,
+    "log_level": "info"
+  }
+}

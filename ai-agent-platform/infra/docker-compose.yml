@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: picoclaw-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          memory: 4G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  picoclaw:
+    image: ghcr.io/sipeed/picoclaw:latest
+    container_name: picoclaw-gateway
+    ports:
+      - "18790:18790"
+    volumes:
+      - ../picoclaw/config.json:/root/.picoclaw/config.json:ro
+      - ../picoclaw/AGENT.md:/root/.picoclaw/workspace/AGENT.md:ro
+      - ../picoclaw/SOUL.md:/root/.picoclaw/workspace/SOUL.md:ro
+      - ../picoclaw/USER.md:/root/.picoclaw/workspace/USER.md:ro
+      - ../picoclaw/skills:/root/.picoclaw/workspace/skills:ro
+      - ../picoclaw/memory:/root/.picoclaw/workspace/memory
+      - workspace_data:/root/.picoclaw/workspace/project
+    depends_on:
+      ollama:
+        condition: service_healthy
+    command: ["gateway"]
+
+  sidecar:
+    build:
+      context: ../sidecar
+      dockerfile: ../infra/Dockerfile.sidecar
+    container_name: picoclaw-sidecar
+    ports:
+      - "8100:8100"
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - WORKSPACE_DIR=/workspace
+      - CHROMA_DIR=/data/chroma_db
+      - CACHE_DIR=/data/embeddings_cache
+    volumes:
+      - workspace_data:/workspace
+      - chroma_data:/data/chroma_db
+      - embeddings_cache:/data/embeddings_cache
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama_data:
+  workspace_data:
+  chroma_data:
+  embeddings_cache:
